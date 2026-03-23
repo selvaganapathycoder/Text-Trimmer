@@ -1,7 +1,9 @@
 {
-  "name": "text-cleaner",
+  "name": "text-trimmer",
   "private": true,
   "version": "1.0.0",
+  "author": "selvaganapathycoder",
+  "description": "A premium dark-themed React app to clean and transform messy text instantly.",
   "type": "module",
   "scripts": {
     "dev": "vite",

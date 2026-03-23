@@ -1,79 +1,83 @@
-# Text Cleaner
+<div align="center">
 
-Minimal web app to **clean messy text** instantly.
-No signup.
-No API.
-Just paste and clean.
+# ✨ Text Trimmer
 
----
+<p align="center">
+  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" />
+  <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" />
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" />
+  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" />
+</p>
 
-## Live Demo
-
-https://text-cleaner-orpin.vercel.app/
-
----
-
-## Features
-
-- **Trim lines** – remove leading/trailing spaces from each line
-- **Remove extra spaces** – collapse multiple spaces into one
-- **Remove empty lines** – delete blank lines
-- **Remove line breaks** – join all lines into a single paragraph
-- **Case transforms:**
-  - lowercase
-  - UPPERCASE
-  - Title Case
-  - Sentence case
-- **Live stats:**
-  - Character count (input vs output)
-  - Word count
-  - Line count
-- **One-click copy** – copy cleaned text to clipboard
-- **Example text** – load sample text to test
-- **Real-time preview** – see cleaned output as you type
-- Clean, responsive, Apple-inspired dark UI
-- No authentication
-- No ads
-- No watermarks
+### A premium dark-themed web application to clean and transform messy text instantly.
+**Designed and built by selvaganapathycoder.**
 
 ---
 
-## Tech Stack
-
-- React (Vite)
-- Vanilla CSS (Apple-inspired UI)
-- Vercel (static deploy)
+<img src="./media/screenshot.png" width="100%" alt="Text Trimmer App Screenshot" />
 
 ---
 
-## How It Works
+</div>
 
-1. **Paste your text** into the input area
-2. **Toggle cleaning options** (trim, spaces, lines, case)
-3. **See the result** instantly in the output panel
-4. **Copy** the cleaned text with one click
+## 🚀 Features
 
-> Everything is processed client-side. Nothing is uploaded.
+- **💎 Premium Design:** Neon aurora theme with glassmorphism and smooth animations.
+- **🧹 Power Cleaning:**
+  - **Trim Lines:** Automatically removes whitespace from the start and end of each line.
+  - **Collapse Spaces:** Merges multiple spaces into a single clean space.
+  - **Remove Empty Lines:** Deletes unnecessary blank lines for a denser look.
+  - **Join Lines:** Merges paragraphs into a single line for quick formatting.
+- **🎨 Case Transformations:** Instantly switch between `lowercase`, `UPPERCASE`, `Title Case`, and `Sentence case`.
+- **📊 Real-time Stats:** Track character, word, and line counts for both input and output.
+- **⚡ Quick Actions:** Load example text for testing or clear everything with one click.
+- **💾 One-Click Copy:** Beautifully animated copy button with visual success feedback.
 
 ---
 
-## Privacy
+## 🛠 Tech Stack
 
-All processing happens **locally in your browser**.
-No data is sent to any server.
+- **Framework:** [React 19](https://react.dev/)
+- **Build Tool:** [Vite](https://vitejs.dev/)
+- **Styling:** Vanilla CSS3 (with custom variables and animations)
+- **Typography:** [Inter](https://fonts.google.com/specimen/Inter) & [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk)
 
 ---
 
-## Installation
+## ⚡ Quick Start
 
 ```bash
-# Clone the repo
-git clone https://github.com/berkinyilmaz/text-cleaner.git
+# Clone the repository
+git clone https://github.com/selvaganapathycoder/Text-Trimer.git
+
+# Navigate to the project
+cd Text-Trimer
 
 # Install dependencies
-cd text-cleaner
 npm install
 
-# Run locally
+# Start the development server
 npm run dev
 ```
+
+---
+
+## 🛡 Privacy
+
+**Your data stays with you.** All cleaning and transformations are done entirely in your browser. No text is ever sent to a server.
+
+---
+
+## 👤 Author
+
+**selvaganapathycoder**
+- [GitHub](https://github.com/selvaganapathycoder)
+- [Portfolio](https://github.com/selvaganapathycoder)
+
+---
+
+<div align="center">
+  
+> Originally forked from [berkinyilmaz/text-cleaner](https://github.com/berkinyilmaz/text-cleaner) — Redesigned into a professional-grade tool by selvaganapathycoder.
+
+</div>

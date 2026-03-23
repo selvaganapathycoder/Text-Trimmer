@@ -1,4 +1,5 @@
 import { useState, useCallback, useRef, useMemo } from 'react'
+import './styles.css'
 
 const EXAMPLE_TEXT = `   Hello   World!
 
@@ -26,202 +27,174 @@ export default function App() {
     caseTransform: 'none',
   })
 
-  const updateOption = (key, value) => {
+  const updateOption = (key, value) =>
     setOptions(prev => ({ ...prev, [key]: value }))
-  }
 
   const cleanText = useCallback((input) => {
     if (!input) return ''
-
     let result = input
 
-    if (options.trimLines) {
-      result = result.split('\n').map(line => line.trim()).join('\n')
-    }
+    if (options.trimLines)
+      result = result.split('\n').map(l => l.trim()).join('\n')
 
-    if (options.removeExtraSpaces) {
+    if (options.removeExtraSpaces)
       result = result.replace(/[ \t]+/g, ' ')
-    }
 
-    if (options.removeEmptyLines) {
-      result = result.split('\n').filter(line => line.trim() !== '').join('\n')
-    }
+    if (options.removeEmptyLines)
+      result = result.split('\n').filter(l => l.trim() !== '').join('\n')
 
-    if (options.removeLineBreaks) {
+    if (options.removeLineBreaks)
       result = result.replace(/\n+/g, ' ').trim()
-    }
 
     switch (options.caseTransform) {
-      case 'lower':
-        result = result.toLowerCase()
-        break
-      case 'upper':
-        result = result.toUpperCase()
-        break
+      case 'lower': result = result.toLowerCase(); break
+      case 'upper': result = result.toUpperCase(); break
       case 'title':
-        result = result.replace(/\w\S*/g, (txt) =>
-          txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase()
-        )
-        break
+        result = result.replace(/\w\S*/g, t =>
+          t.charAt(0).toUpperCase() + t.substr(1).toLowerCase()
+        ); break
       case 'sentence':
-        result = result.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g, (c) => c.toUpperCase())
-        break
-      default:
-        break
+        result = result.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g, c => c.toUpperCase()); break
+      default: break
     }
-
     return result
   }, [options])
 
   const cleanedText = useMemo(() => cleanText(text), [text, cleanText])
 
-  const inputStats = useMemo(() => ({
-    characters: text.length,
-    words: text.trim() ? text.trim().split(/\s+/).length : 0,
-    lines: text ? text.split('\n').length : 0,
-  }), [text])
+  const stats = (str) => ({
+    characters: str.length,
+    words: str.trim() ? str.trim().split(/\s+/).length : 0,
+    lines: str ? str.split('\n').length : 0,
+  })
 
-  const outputStats = useMemo(() => ({
-    characters: cleanedText.length,
-    words: cleanedText.trim() ? cleanedText.trim().split(/\s+/).length : 0,
-    lines: cleanedText ? cleanedText.split('\n').length : 0,
-  }), [cleanedText])
+  const inputStats  = useMemo(() => stats(text),        [text])
+  const outputStats = useMemo(() => stats(cleanedText), [cleanedText])
 
   const handleCopy = async () => {
     if (!cleanedText) return
     try {
       await navigator.clipboard.writeText(cleanedText)
       setCopied(true)
-      setTimeout(() => setCopied(false), 1500)
-    } catch (err) {
-      console.error('Failed to copy:', err)
-    }
+      setTimeout(() => setCopied(false), 1800)
+    } catch (e) { console.error(e) }
   }
 
   const clearAll = () => {
     setText('')
-    if (textareaRef.current) {
-      textareaRef.current.focus()
-    }
+    textareaRef.current?.focus()
   }
 
-  const loadExample = () => {
-    setText(EXAMPLE_TEXT)
-  }
+  const StatBadges = ({ s }) => (
+    <div className="stats">
+      <span>{s.characters} chars</span>
+      <span>{s.words} words</span>
+      <span>{s.lines} lines</span>
+    </div>
+  )
+
+  const CASE_OPTIONS = [
+    { value: 'none',     label: 'None' },
+    { value: 'lower',    label: 'lowercase' },
+    { value: 'upper',    label: 'UPPERCASE' },
+    { value: 'title',    label: 'Title Case' },
+    { value: 'sentence', label: 'Sentence' },
+  ]
 
   return (
     <div className="app">
+      {/* ── Header ── */}
       <header className="header">
-        <h1>Text Cleaner</h1>
-        <p className="subtitle">Clean messy text instantly</p>
+        <div className="header-badge">
+          <span className="dot" />
+          Text Trimmer
+        </div>
+        <h1>Clean &amp; Transform Text</h1>
+        <p className="subtitle">
+          Paste messy text, apply cleaning rules, and copy the result instantly.
+        </p>
       </header>
 
+      {/* ── Main Grid ── */}
       <main className="main">
+
+        {/* ── Input ── */}
         <div className="panel input-panel">
           <div className="panel-header">
             <div className="panel-title">
-              <span>Input</span>
-              <div className="stats">
-                <span>{inputStats.characters} chars</span>
-                <span>{inputStats.words} words</span>
-                <span>{inputStats.lines} lines</span>
+              <div className="panel-label">
+                <span className="icon">✏️</span>
+                Input
               </div>
+              <StatBadges s={inputStats} />
             </div>
             <div className="panel-actions">
               <button
+                id="btn-example"
                 className="btn-ghost"
-                onClick={loadExample}
+                onClick={() => setText(EXAMPLE_TEXT)}
                 aria-label="Load example text"
               >
-                Example
+                ⚡ Example
               </button>
               {text && (
                 <button
+                  id="btn-clear"
                   className="btn-ghost"
                   onClick={clearAll}
-                  aria-label="Clear all"
+                  aria-label="Clear all text"
                 >
-                  Clear
+                  ✕ Clear
                 </button>
               )}
             </div>
           </div>
           <textarea
+            id="input-textarea"
             ref={textareaRef}
             value={text}
-            onChange={(e) => setText(e.target.value)}
-            placeholder="Paste your messy text here..."
+            onChange={e => setText(e.target.value)}
+            placeholder="Paste your messy text here…"
             spellCheck={false}
             aria-label="Input text"
           />
         </div>
 
+        {/* ── Options ── */}
         <div className="options-panel">
-          <h2 className="section-title">Cleaning Options</h2>
-
+          <p className="section-title">Cleaning Options</p>
           <div className="options-grid">
-            <label className="option-row">
-              <input
-                type="checkbox"
-                checked={options.trimLines}
-                onChange={(e) => updateOption('trimLines', e.target.checked)}
-              />
-              <div className="option-content">
-                <span className="option-label">Trim lines</span>
-                <span className="option-desc">Remove spaces at start/end of each line</span>
-              </div>
-            </label>
-
-            <label className="option-row">
-              <input
-                type="checkbox"
-                checked={options.removeExtraSpaces}
-                onChange={(e) => updateOption('removeExtraSpaces', e.target.checked)}
-              />
-              <div className="option-content">
-                <span className="option-label">Remove extra spaces</span>
-                <span className="option-desc">Replace multiple spaces with single space</span>
-              </div>
-            </label>
-
-            <label className="option-row">
-              <input
-                type="checkbox"
-                checked={options.removeEmptyLines}
-                onChange={(e) => updateOption('removeEmptyLines', e.target.checked)}
-              />
-              <div className="option-content">
-                <span className="option-label">Remove empty lines</span>
-                <span className="option-desc">Delete blank lines from text</span>
-              </div>
-            </label>
-
-            <label className="option-row">
-              <input
-                type="checkbox"
-                checked={options.removeLineBreaks}
-                onChange={(e) => updateOption('removeLineBreaks', e.target.checked)}
-              />
-              <div className="option-content">
-                <span className="option-label">Remove line breaks</span>
-                <span className="option-desc">Join all lines into one paragraph</span>
-              </div>
-            </label>
+            {[
+              { key: 'trimLines',        label: 'Trim lines',        desc: 'Remove start/end spaces per line' },
+              { key: 'removeExtraSpaces',label: 'Extra spaces',      desc: 'Collapse multiple spaces into one' },
+              { key: 'removeEmptyLines', label: 'Empty lines',       desc: 'Delete blank lines from text' },
+              { key: 'removeLineBreaks', label: 'Line breaks',       desc: 'Join all lines into one paragraph' },
+            ].map(({ key, label, desc }) => (
+              <label key={key} className="option-row" htmlFor={`opt-${key}`}>
+                <input
+                  id={`opt-${key}`}
+                  type="checkbox"
+                  checked={options[key]}
+                  onChange={e => updateOption(key, e.target.checked)}
+                />
+                <div className="option-content">
+                  <span className="option-label">{label}</span>
+                  <span className="option-desc">{desc}</span>
+                </div>
+              </label>
+            ))}
           </div>
+
+          <div className="divider" />
 
           <div className="case-section">
             <span className="setting-label">Case Transform</span>
             <div className="case-options">
-              {[
-                { value: 'none', label: 'None' },
-                { value: 'lower', label: 'lowercase' },
-                { value: 'upper', label: 'UPPERCASE' },
-                { value: 'title', label: 'Title Case' },
-                { value: 'sentence', label: 'Sentence case' },
-              ].map((opt) => (
+              {CASE_OPTIONS.map(opt => (
                 <button
                   key={opt.value}
-                  className={`case-btn ${options.caseTransform === opt.value ? 'active' : ''}`}
+                  id={`case-${opt.value}`}
+                  className={`case-btn${options.caseTransform === opt.value ? ' active' : ''}`}
                   onClick={() => updateOption('caseTransform', opt.value)}
                   aria-label={`Transform to ${opt.label}`}
                   aria-pressed={options.caseTransform === opt.value}
@@ -233,44 +206,61 @@ export default function App() {
           </div>
         </div>
 
+        {/* ── Output ── */}
         <div className="panel output-panel">
           <div className="panel-header">
             <div className="panel-title">
-              <span>Output</span>
-              <div className="stats">
-                <span>{outputStats.characters} chars</span>
-                <span>{outputStats.words} words</span>
-                <span>{outputStats.lines} lines</span>
+              <div className="panel-label">
+                <span className="icon">✨</span>
+                Output
               </div>
+              <StatBadges s={outputStats} />
             </div>
             <div className="panel-actions">
               <button
-                className={`btn-primary ${copied ? 'copied' : ''}`}
+                id="btn-copy"
+                className={`btn-primary${copied ? ' copied' : ''}`}
                 onClick={handleCopy}
                 disabled={!cleanedText}
                 aria-label="Copy cleaned text"
               >
-                {copied ? 'Copied!' : 'Copy'}
+                {copied ? '✓ Copied!' : '⎘ Copy'}
               </button>
             </div>
           </div>
           <textarea
+            id="output-textarea"
             value={cleanedText}
             readOnly
-            placeholder="Cleaned text will appear here..."
+            placeholder="Cleaned text will appear here…"
             aria-label="Output text"
           />
         </div>
+
       </main>
 
+      {/* ── Footer ── */}
       <footer className="footer">
-        <a
-          href="https://instagram.com/berkindev"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Coded by @berkindev
-        </a>
+        <div className="footer-inner">
+          <span className="footer-heart">♥</span>
+          <a
+            href="https://github.com/selvaganapathycoder"
+            target="_blank"
+            rel="noopener noreferrer"
+            id="footer-link"
+          >
+            Built by selvaganapathycoder
+          </a>
+          <span className="footer-sep">·</span>
+          <a
+            href="https://github.com/selvaganapathycoder/Text-Trimer"
+            target="_blank"
+            rel="noopener noreferrer"
+            id="footer-repo"
+          >
+            View on GitHub
+          </a>
+        </div>
       </footer>
     </div>
   )
