@@ -78,6 +78,6 @@ npm run dev
 
 <div align="center">
   
-> Originally forked from [berkinyilmaz/text-cleaner](https://github.com/berkinyilmaz/text-cleaner) — Redesigned into a professional-grade tool by selvaganapathycoder.
+© 2026 Developed with ❤️ by selvaganapathycoder
 
 </div>
